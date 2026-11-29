@@ -129,17 +129,25 @@ export function Header({ user }: HeaderProps) {
           </div>
 
           {user && (
-            <DropdownMenu>
-              <DropdownMenuTrigger className="hidden md:block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <Avatar className="h-9 w-9">
+            <>
+              <Link
+                href="/dashboard"
+                aria-label="Go to Dashboard"
+                className="hidden md:block"
+              >
+                <Avatar className="h-9 w-9 cursor-pointer hover:opacity-90 transition-opacity">
                   {user.avatar_url && (
                     <AvatarImage src={user.avatar_url} alt={displayName} />
                   )}
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
-              </DropdownMenuTrigger>
+              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger className="hidden md:inline-flex items-center justify-center h-9 w-9 rounded-md hover:bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Menu className="h-4 w-4" />
+                </DropdownMenuTrigger>
 
-              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel className="flex flex-col">
                   <span className="text-sm font-medium truncate">
                     {user.full_name ?? 'Welcome'}
@@ -199,6 +207,7 @@ export function Header({ user }: HeaderProps) {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+             </>
           )}
         </div>
       </div>
@@ -334,7 +343,11 @@ export function Header({ user }: HeaderProps) {
           <div className="border-t p-3 space-y-2 bg-muted/30">
             {user ? (
               <>
-                <div className="flex items-center gap-3 px-1">
+                <Link
+                  href="/dashboard"
+                  onClick={closeMobileMenu}
+                  className="flex items-center gap-3 px-1 rounded-md hover:bg-muted/50 transition-colors py-1"
+                >
                   <Avatar className="h-10 w-10">
                     {user.avatar_url && (
                       <AvatarImage src={user.avatar_url} alt={displayName} />
@@ -349,8 +362,7 @@ export function Header({ user }: HeaderProps) {
                       {user.email}
                     </div>
                   </div>
-                </div>
-
+                </Link>
                 <div className="flex items-center justify-between pt-2 px-1">
                   <span className="text-xs text-muted-foreground">Theme</span>
                   <ThemeToggle />

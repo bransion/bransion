@@ -2,14 +2,14 @@
 // BRANSION — Publish product dialog (client).
 // Admin uploads composite image → publishProduct() server action.
 // =====================================================================
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Loader2, Upload, X } from "lucide-react";
-import { toast } from "sonner";
-import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/button";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Loader2, Upload, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { createClient } from '@/lib/supabase/client';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -17,8 +17,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { publishProduct } from "@/app/actions/admin-fulfillment";
+} from '@/components/ui/dialog';
+import { publishProduct } from '@/app/actions/admin-fulfillment';
 
 interface Props {
   productId: string;
@@ -27,13 +27,21 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
+const isImage = (type: string) => type.startsWith('image/');
 const MAX = 10_000_000;
 
 function extFor(mime: string): string {
-  if (mime === "image/png") return "png";
-  if (mime === "image/webp") return "webp";
-  return "jpg";
+  if (mime === 'image/png') return 'png';
+  if (mime === 'image/webp') return 'webp';
+  if (mime === 'image/gif') return 'gif';
+  if (mime === 'image/svg+xml') return 'svg';
+  if (mime === 'image/bmp') return 'bmp';
+  if (mime === 'image/tiff') return 'tiff';
+  if (mime === 'image/avif') return 'avif';
+  if (mime === 'image/heic') return 'heic';
+  if (mime === 'image/heif') return 'heif';
+  const parts = mime.split('/');
+  return parts[1] || 'img';
 }
 
 export function PublishProductDialog({
@@ -50,13 +58,13 @@ export function PublishProductDialog({
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
     if (!f) return;
-    if (!ALLOWED.has(f.type)) {
-      e.target.value = "";
-      return toast.error("Only JPEG, PNG, or WebP are allowed");
+    if (!isImage(f.type)) {
+      e.target.value = '';
+      return toast.error('Please choose an image file');
     }
     if (f.size > MAX) {
-      e.target.value = "";
-      return toast.error("Image must be under 10 MB");
+      e.target.value = '';
+      return toast.error('Image must be under 10 MB');
     }
     setFile(f);
     const reader = new FileReader();
@@ -65,34 +73,34 @@ export function PublishProductDialog({
   }
 
   async function handleConfirm() {
-    if (!file) return toast.error("Upload a composite image first");
+    if (!file) return toast.error('Upload a composite image first');
     setUploading(true);
     try {
       const supabase = createClient();
       const path = `${productId}/${crypto.randomUUID()}.${extFor(file.type)}`;
       const { error: upErr } = await supabase.storage
-        .from("product-images")
+        .from('product-images')
         .upload(path, file, {
-          cacheControl: "3600",
+          cacheControl: '3600',
           upsert: false,
           contentType: file.type,
         });
       if (upErr) throw upErr;
 
       const { data: pub } = supabase.storage
-        .from("product-images")
+        .from('product-images')
         .getPublicUrl(path);
 
       const result = await publishProduct(productId, pub.publicUrl);
       if (!result.ok) throw new Error(result.error);
 
-      toast.success("Product published");
+      toast.success('Product published');
       onOpenChange(false);
       setFile(null);
       setPreview(null);
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Publish failed");
+      toast.error(err instanceof Error ? err.message : 'Publish failed');
     } finally {
       setUploading(false);
     }
@@ -134,7 +142,7 @@ export function PublishProductDialog({
           <>
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/*"
               id="composite-upload"
               className="hidden"
               onChange={handleFile}
@@ -148,7 +156,7 @@ export function PublishProductDialog({
                 Click to upload composite
               </span>
               <span className="text-xs text-muted-foreground">
-                JPEG, PNG, or WebP · max 10 MB
+                Any image type · max 10 MB
               </span>
             </label>
           </>
@@ -169,7 +177,7 @@ export function PublishProductDialog({
                 Publishing…
               </>
             ) : (
-              "Publish now"
+              'Publish now'
             )}
           </Button>
         </DialogFooter>

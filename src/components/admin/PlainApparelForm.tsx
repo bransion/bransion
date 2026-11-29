@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { Loader2, Upload } from 'lucide-react';
-import { toast } from 'sonner';
+import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { Loader2, Upload } from "lucide-react";
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -11,61 +11,61 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
   createPlainApparel,
   uploadApparelImage,
-} from '@/app/actions/admin-inventory';
-import { formatNaira } from '@/lib/utils';
+} from "@/app/actions/admin-inventory";
+import { formatNaira } from "@/lib/utils";
 
 const SIZES = [
-  'S',
-  'M',
-  'L',
-  'XL',
-  'XXL',
-  '3XL',
-  '4XL',
-  '5XL',
-  '6XL',
-  '7XL',
-  '8XL',
-  '9XL',
-  '10XL',
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "3XL",
+  "4XL",
+  "5XL",
+  "6XL",
+  "7XL",
+  "8XL",
+  "9XL",
+  "10XL",
 ];
 
 const CATEGORIES: string[] = [
-  't-shirt',
-  'hoodie',
-  'sweatshirt',
-  'polo',
-  'cap',
-  'trouser',
-  'jacket',
-  'shoes',
-  'sneakers',
-  'bag',
-  'shorts',
-  'tank-top',
-  'long-sleeve',
-  'joggers',
-  'bucket-hat',
-  'beanie',
-  'socks',
-  'dress',
-  'skirt',
-  'suit',
+  "t-shirt",
+  "hoodie",
+  "sweatshirt",
+  "polo",
+  "cap",
+  "trouser",
+  "jacket",
+  "shoes",
+  "sneakers",
+  "bag",
+  "shorts",
+  "tank-top",
+  "long-sleeve",
+  "joggers",
+  "bucket-hat",
+  "beanie",
+  "socks",
+  "dress",
+  "skirt",
+  "suit",
 ];
 
 export function PlainApparelForm({
@@ -80,11 +80,11 @@ export function PlainApparelForm({
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState('t-shirt');
-  const [description, setDescription] = useState('');
-  const [basePrice, setBasePrice] = useState('');
-  const [mainImageUrl, setMainImageUrl] = useState('');
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("t-shirt");
+  const [description, setDescription] = useState("");
+  const [basePrice, setBasePrice] = useState("");
+  const [mainImageUrl, setMainImageUrl] = useState("");
 
   // size -> modifier (null means unchecked)
   const [sizes, setSizes] = useState<Record<string, number | null>>({ M: 0 });
@@ -93,33 +93,33 @@ export function PlainApparelForm({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const okTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-    if (!okTypes.has(file.type)) {
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      return toast.error('Only JPEG, PNG, or WebP allowed');
+    const isImage = (t: string) => t.startsWith("image/");
+    if (!isImage(file.type)) {
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      toast.error("Please choose an image file");
     }
     if (file.size > 5_000_000) {
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      return toast.error('Max 5 MB');
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return toast.error("Max 5 MB");
     }
 
     setUploading(true);
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append("file", file);
     try {
       const url = await uploadApparelImage(fd);
       setMainImageUrl(url);
-      toast.success('Image uploaded');
+      toast.success("Image uploaded");
     } catch {
-      toast.error('Upload failed');
+      toast.error("Upload failed");
     } finally {
       setUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
+      if (fileInputRef.current) fileInputRef.current.value = "";
     }
   }
 
   function toggleSize(size: string) {
-    if (size === 'M') return;
+    if (size === "M") return;
     setSizes((prev) => {
       const next = { ...prev };
       if (next[size] === undefined || next[size] === null) next[size] = 0;
@@ -136,29 +136,29 @@ export function PlainApparelForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name || !description || !basePrice || !mainImageUrl) {
-      return toast.error('Please fill all fields and upload an image');
+      return toast.error("Please fill all fields and upload an image");
     }
 
     // Build the modifiers object, ensuring M is always 0
     const finalModifiers: Record<string, number> = { M: 0 };
     for (const [k, v] of Object.entries(sizes)) {
-      if (v !== null && k !== 'M') finalModifiers[k] = v;
+      if (v !== null && k !== "M") finalModifiers[k] = v;
     }
 
     const fd = new FormData();
-    fd.append('name', name);
-    fd.append('category', category);
-    fd.append('description', description);
-    fd.append('default_base_cost', basePrice);
-    fd.append('main_image_url', mainImageUrl);
-    fd.append('size_price_modifiers', JSON.stringify(finalModifiers));
+    fd.append("name", name);
+    fd.append("category", category);
+    fd.append("description", description);
+    fd.append("default_base_cost", basePrice);
+    fd.append("main_image_url", mainImageUrl);
+    fd.append("size_price_modifiers", JSON.stringify(finalModifiers));
 
     setBusy(true);
     const res = await createPlainApparel(fd);
     setBusy(false);
 
     if (res.ok) {
-      toast.success('Plain apparel created');
+      toast.success("Plain apparel created");
       onOpenChange(false);
       router.refresh();
     } else {
@@ -199,7 +199,7 @@ export function PlainApparelForm({
                 <SelectContent>
                   {CATEGORIES.map((c) => (
                     <SelectItem key={c} value={c} className="capitalize">
-                      {c.replace('-', ' ')}
+                      {c.replace("-", " ")}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -248,7 +248,8 @@ export function PlainApparelForm({
                   className="hidden"
                   onChange={handleUpload}
                   disabled={uploading}
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/*"
+
                 />
                 <Button
                   type="button"
@@ -283,16 +284,16 @@ export function PlainApparelForm({
                     type="checkbox"
                     checked={sizes[s] !== undefined && sizes[s] !== null}
                     onChange={() => toggleSize(s)}
-                    disabled={s === 'M'}
+                    disabled={s === "M"}
                     className="h-4 w-4"
                   />
                   <span className="font-medium w-8">{s}</span>
                   <Input
                     type="number"
-                    value={sizes[s] ?? ''}
+                    value={sizes[s] ?? ""}
                     onChange={(e) => updateSizeMod(s, e.target.value)}
                     disabled={
-                      sizes[s] === undefined || sizes[s] === null || s === 'M'
+                      sizes[s] === undefined || sizes[s] === null || s === "M"
                     }
                     placeholder="0"
                     className="h-8 flex-1"
@@ -318,7 +319,7 @@ export function PlainApparelForm({
                   Creating…
                 </>
               ) : (
-                'Create Plain Apparel'
+                "Create Plain Apparel"
               )}
             </Button>
           </DialogFooter>

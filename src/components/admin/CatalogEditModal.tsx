@@ -53,8 +53,8 @@ export function CatalogEditModal(props: Props) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const okTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-    if (!okTypes.has(file.type)) return toast.error('Only JPEG/PNG/WebP allowed');
+    const isImage = (t: string) => t.startsWith('image/');
+    if (!isImage(file.type))  return toast.error('Please choose an image file');
     if (file.size > 5_000_000) return toast.error('Max 5MB');
 
     setUploading(true);
@@ -144,7 +144,7 @@ export function CatalogEditModal(props: Props) {
               
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/*"
                 className="hidden"
                 ref={fileInputRef}
                 onChange={handleImageUpload}

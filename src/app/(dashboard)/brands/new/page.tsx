@@ -2,10 +2,10 @@
 // BRANSION — New brand form (client).
 // SECURITY:
 //   • Logo uploads to Supabase Storage `designs` bucket.
-//   • Strict MIME: only image/jpeg, image/png, image/webp.
+//   • Any image/* MIME allowed.
 //   • Max 2 MB (logos are small).
 //   • Filename uses crypto.randomUUID() under {userId}/brand-logo-*.
-//   • Storage RLS enforces ownership; DB policy enforces MIME.
+//   • Storage RLS enforces ownership.
 // =====================================================================
 'use client';
 
@@ -21,13 +21,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
-const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const isImage = (type: string) => type.startsWith('image/');
 const MAX_BYTES = 2_000_000; // 2 MB for logos
 
 function getExt(mime: string): string {
   if (mime === 'image/png') return 'png';
   if (mime === 'image/webp') return 'webp';
-  return 'jpg';
+  if (mime === 'image/gif') return 'gif';
+  if (mime === 'image/svg+xml') return 'svg';
+  if (mime === 'image/bmp') return 'bmp';
+  if (mime === 'image/tiff') return 'tiff';
+  if (mime === 'image/avif') return 'avif';
+  if (mime === 'image/heic') return 'heic';
+  if (mime === 'image/heif') return 'heif';
+  const parts = mime.split('/');
+  return parts[1] || 'img';
 }
 
 export default function NewBrandPage() {
@@ -50,9 +58,9 @@ export default function NewBrandPage() {
     if (!file) return;
 
     // ── 1) Client-side MIME + size pre-check ─────────────────────
-    if (!ALLOWED_MIME.has(file.type)) {
+    if (!isImage(file.type)) {
       e.target.value = '';
-      return toast.error('Only JPEG, PNG, or WebP images are allowed');
+      return toast.error('Please choose an image file');
     }
     if (file.size > MAX_BYTES) {
       e.target.value = '';
@@ -228,7 +236,7 @@ export default function NewBrandPage() {
             <>
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/*"
                 id="logo-input"
                 className="hidden"
                 onChange={handleLogoChange}
@@ -248,7 +256,7 @@ export default function NewBrandPage() {
                     <ImageIcon className="h-8 w-8 text-muted-foreground" />
                     <p className="text-sm font-medium">Click to upload logo</p>
                     <p className="text-xs text-muted-foreground">
-                      JPEG, PNG, or WebP · max 2 MB
+                      Any image type · max 2 MB
                     </p>
                   </>
                 )}

@@ -49,10 +49,10 @@ export function EditSubStyleDialog({ style, open, onOpenChange }: Props) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const okTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-    if (!okTypes.has(file.type)) {
+    const isImage = (t: string) => t.startsWith('image/');
+    if (!isImage(file.type)) {
       if (fileInputRef.current) fileInputRef.current.value = '';
-      return toast.error('Only JPEG, PNG, or WebP allowed');
+      toast.error('Please choose an image file');
     }
     if (file.size > 5_000_000) {
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -146,7 +146,7 @@ export function EditSubStyleDialog({ style, open, onOpenChange }: Props) {
                 className="hidden"
                 onChange={handleImageUpload}
                 disabled={uploading}
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/*"
               />
               <Button
                 type="button"

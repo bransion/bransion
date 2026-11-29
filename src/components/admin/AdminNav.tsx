@@ -116,7 +116,7 @@ export function AdminNav({ user }: Props) {
       {/* ── DESKTOP SIDEBAR ─────────────────────────────────── */}
       <aside className="hidden md:flex fixed inset-y-0 left-0 z-30 w-64 flex-col border-r bg-card">
         <div className="flex h-16 items-center border-b px-4">
-          <Link href="/admin" className="flex items-center gap-2">
+          <Link href="/store" className="flex items-center gap-2">
             <span className="text-lg font-bold tracking-tight">BRANSION</span>
             <span className="text-[10px] uppercase text-amber-600 dark:text-amber-400 border border-amber-500/40 rounded px-1.5 py-0.5">
               Admin
@@ -133,10 +133,10 @@ export function AdminNav({ user }: Props) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? 'bg-[#0B0B0F] text-white dark:bg-white dark:text-[#0B0B0F]'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? "bg-[#0B0B0F] text-white dark:bg-white dark:text-[#0B0B0F]"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -163,12 +163,14 @@ export function AdminNav({ user }: Props) {
           </Link>
 
           <div className="flex items-center gap-2 px-2 py-2 mt-2">
-            <Avatar className="h-8 w-8">
-              {user.avatar_url && (
-                <AvatarImage src={user.avatar_url} alt={displayName} />
-              )}
-              <AvatarFallback>{initials}</AvatarFallback>
-            </Avatar>
+            <Link href="/admin" aria-label="Go to Admin Dashboard">
+              <Avatar className="h-8 w-8 cursor-pointer hover:ring-2 hover:ring-ring transition-all">
+                {user.avatar_url && (
+                  <AvatarImage src={user.avatar_url} alt={displayName} />
+                )}
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+            </Link>
             <div className="flex-1 min-w-0">
               <div className="truncate text-xs font-medium">{displayName}</div>
               <div className="truncate text-[10px] text-muted-foreground">
@@ -198,7 +200,7 @@ export function AdminNav({ user }: Props) {
 
       {/* ── MOBILE TOP BAR ──────────────────────────────────── */}
       <div className="md:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/95 px-4 backdrop-blur">
-        <Link href="/admin" className="flex items-center gap-2">
+        <Link href="/store" className="flex items-center gap-2">
           <span className="text-base font-bold tracking-tight">BRANSION</span>
           <span className="text-[9px] uppercase text-amber-600 dark:text-amber-400 border border-amber-500/40 rounded px-1 py-0.5">
             Admin
@@ -276,10 +278,10 @@ export function AdminNav({ user }: Props) {
                         href={item.href}
                         onClick={closeDrawer}
                         className={cn(
-                          'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+                          "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
                           active
-                            ? 'bg-[#0B0B0F] text-white dark:bg-white dark:text-[#0B0B0F]'
-                            : 'text-foreground hover:bg-muted'
+                            ? "bg-[#0B0B0F] text-white dark:bg-white dark:text-[#0B0B0F]"
+                            : "text-foreground hover:bg-muted",
                         )}
                       >
                         <Icon className="h-4 w-4 flex-shrink-0" />
@@ -320,7 +322,9 @@ export function AdminNav({ user }: Props) {
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
-                <div className="truncate text-sm font-medium">{displayName}</div>
+                <div className="truncate text-sm font-medium">
+                  {displayName}
+                </div>
                 <div className="truncate text-xs text-muted-foreground">
                   {user.email}
                 </div>
@@ -358,7 +362,7 @@ export function AdminNav({ user }: Props) {
         onOpenChange={setDeleteOpen}
         userEmail={user.email}
       />
-      
+
       {/* Added SignOutDialog */}
       <SignOutDialog open={signOutOpen} onOpenChange={setSignOutOpen} />
     </>

@@ -24,24 +24,21 @@ const CONFIG = {
   design: {
     bucket: 'designs',
     pathPrefix: (uid: string) => uid,
-    allowedMimes: new Set(['image/jpeg', 'image/png', 'image/webp']),
     maxBytes: 5_000_000,
-    accept: 'image/jpeg,image/png,image/webp',
-    label: 'JPEG, PNG, or WebP',
+    accept: 'image/*',
+    label: 'Any image',
     maxLabel: '5 MB',
+    isAllowed: (type: string) => type.startsWith('image/'),
   },
   raw_asset: {
     bucket: 'brand-assets',
     pathPrefix: (uid: string) => `raw/${uid}`,
-    allowedMimes: new Set([
-      'image/png',
-      'image/svg+xml',
-      'application/pdf',
-    ]),
     maxBytes: 20_000_000,
-    accept: 'image/png,image/svg+xml,application/pdf',
-    label: 'PNG, SVG, or PDF',
+    accept: 'image/*,application/pdf',
+    label: 'Any image or PDF',
     maxLabel: '20 MB',
+    isAllowed: (type: string) =>
+      type.startsWith('image/') || type === 'application/pdf',
   },
 };
 
@@ -64,7 +61,7 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!cfg.allowedMimes.has(file.type)) {
+    if (!cfg.isAllowed(file.type)) {
       e.target.value = '';
       return toast.error(`Only ${cfg.label} files are allowed`);
     }
@@ -116,12 +113,14 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
     <section className="rounded-lg border bg-card p-6 space-y-3">
       <div>
         <h2 className="font-semibold">
-          {purpose === 'raw_asset' ? '3. Upload your design asset' : '3. Upload your design'}
+          {purpose === "raw_asset"
+            ? "3. Upload your design asset"
+            : "3. Upload your design"}
         </h2>
         <p className="text-xs text-muted-foreground mt-1">
           {cfg.label} · max {cfg.maxLabel}.
-          {purpose === 'raw_asset' &&
-            ' Vector formats give the sharpest final print.'}
+          {purpose === "raw_asset" &&
+            " Vector formats give the sharpest final print."}
         </p>
       </div>
 
@@ -141,7 +140,7 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
           )}
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium">
-              {isPdf(value) ? 'PDF uploaded' : 'Design uploaded'}
+              {isPdf(value) ? "PDF uploaded" : "Design uploaded"}
             </p>
             <a
               href={value}
@@ -156,7 +155,7 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
             type="button"
             variant="ghost"
             size="icon"
-            onClick={() => onChange('')}
+            onClick={() => onChange("")}
             aria-label="Remove design"
           >
             <X className="h-4 w-4" />
@@ -185,7 +184,8 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
               <>
                 <ImageIcon className="h-8 w-8 text-muted-foreground" />
                 <span className="text-sm font-medium">
-                  Click to upload {purpose === 'raw_asset' ? 'your design' : 'design'}
+                  Click to upload{" "}
+                  {purpose === "raw_asset" ? "your design" : "design"}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {cfg.label} · max {cfg.maxLabel}
@@ -198,7 +198,7 @@ export function DesignUpload({ value, onChange, purpose = 'design' }: Props) {
 
       {WHATSAPP && (
         <a
-          href={`https://wa.me/${WHATSAPP.replace(/\D/g, '')}`}
+          href={`https://wa.me/${WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent("Hello Bransion, I would like to create a Product Logo.")}`}
           target="_blank"
           rel="noreferrer"
           className="block text-xs text-muted-foreground hover:text-foreground text-center underline pt-1"
