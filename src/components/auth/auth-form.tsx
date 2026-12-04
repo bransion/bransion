@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
+import Link from 'next/link';
 
 type AuthMode = "sign-in" | "sign-up";
 
@@ -149,10 +150,29 @@ export function AuthForm({ mode }: AuthFormProps) {
             )}
           </Button>
 
-          <p className="text-xs text-center text-muted-foreground leading-relaxed">
-            By continuing, you agree to Bransion&apos;s Terms of Service and
-            Privacy Policy. Bransion never posts on your behalf.
+            <p className="text-xs text-center text-muted-foreground leading-relaxed">
+            By continuing, you agree to Bransion&apos;s{' '}
+            <Link href="/terms" className="underline hover:text-foreground">
+              Terms
+            </Link>{' '}
+            and{' '}
+            <Link href="/privacy" className="underline hover:text-foreground">
+              Privacy Policy
+            </Link>
+            . Bransion never posts on your behalf.
           </p>
+
+          <div className="flex items-center justify-center gap-4 pt-2 text-xs text-muted-foreground border-t border-border/50">
+            <Link href="/about" className="hover:text-foreground transition-colors">
+              About
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </div>

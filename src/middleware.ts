@@ -13,6 +13,7 @@ const TRULY_PUBLIC_PATHS = [
   '/api/cron/maintenance',
   '/privacy',
   '/terms',
+  '/about',
 ];
 
 const AUTH_ENTRY_PATH = '/sign-in';
