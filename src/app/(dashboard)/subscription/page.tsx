@@ -32,15 +32,13 @@ export default async function SubscriptionPage({ searchParams }: PageProps) {
   } = await supabase.auth.getUser();
   if (!user) redirect('/sign-in');
 
-  const { data: profile } = await supabase
+  const { data: profileBefore } = await supabase
     .from('profiles')
     .select('tier, account_tier, tier_paid_at')
     .eq('id', user.id)
     .maybeSingle();
 
-  // ── Source of truth is `tier` (not account_tier) ────────────────
-  const userTier = profile?.tier ?? 'none';
-  const isFirstPurchase = !profile?.tier_paid_at;
+  const userTier = profileBefore?.tier ?? 'none';
 
   let successMessage: string | null = null;
   let errorMessage: string | null = null;
@@ -167,9 +165,19 @@ export default async function SubscriptionPage({ searchParams }: PageProps) {
     }
   }
 
+  // Re-fetch profile AFTER any verify updates above (fixes stale state after payment)
+  const { data: profileAfter } = await supabase
+    .from('profiles')
+    .select('tier, account_tier, tier_paid_at')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  const finalTier = profileAfter?.tier ?? 'none';
+  const isFirstPurchase = !profileAfter?.tier_paid_at;
+
   return (
     <SubscriptionView
-      userTier={userTier}
+      userTier={finalTier}
       successMessage={successMessage}
       errorMessage={errorMessage}
       pendingBrandId={pending_brand_id}

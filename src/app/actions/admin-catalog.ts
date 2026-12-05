@@ -1,6 +1,6 @@
 // =====================================================================
 // BRANSION — Admin catalog governance server actions.
-// Whitelist-only field edits, audit-logged, order-safe deletes.
+// Whitelist-only field edits, audit-logged, hard deletes.
 // =====================================================================
 'use server';
 
@@ -276,7 +276,7 @@ export async function adminUpdateBrand(
 
     await admin.from('admin_audit_logs').insert({
       admin_id: userId,
-      action: 'brand_deleted', // no dedicated 'brand_updated' enum — flagged
+      action: 'brand_deleted',
       target_table: 'brands',
       target_id: brandId,
       details: { diff, note: 'brand_update' },
@@ -301,7 +301,7 @@ export async function adminUpdateBrandLogo(brandId: string, logoUrl: string) {
 
     await admin.from('admin_audit_logs').insert({
       admin_id: userId,
-      action: 'product_image_replaced', // Valid enum; meta clarifies scope
+      action: 'product_image_replaced',
       target_table: 'brands',
       target_id: brandId,
       details: { new_logo_url: logoUrl, type: 'brand_logo_update' },
@@ -353,7 +353,7 @@ export async function adminUpdateProduct(
 
     await admin.from('admin_audit_logs').insert({
       admin_id: userId,
-      action: 'product_published', // no 'product_updated' enum — flagged
+      action: 'product_published',
       target_table: 'products',
       target_id: productId,
       details: { diff, note: 'product_update' },
@@ -403,39 +403,21 @@ export async function adminReplaceProductImage(
   }
 }
 
-// ── Force delete brand (order-safe) ──────────────────────────────────
+// ── Force delete brand (hard delete — FKs are SET NULL) ─────────────
 export async function adminForceDeleteBrand(
   brandId: string
-): Promise<
-  | { ok: true }
-  | { ok: false; error: string; hint?: 'has_orders'; order_count?: number }
-> {
+): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
     const { userId, admin } = await assertAdmin();
 
     const { data: products } = await admin
       .from('products')
-      .select('id, name')
+      .select('id')
       .eq('brand_id', brandId);
 
     const productIds = (products ?? []).map((p) => p.id);
 
-    if (productIds.length > 0) {
-      const { count } = await admin
-        .from('order_items')
-        .select('id', { count: 'exact', head: true })
-        .in('product_id', productIds);
-
-      if ((count ?? 0) > 0) {
-        return {
-          ok: false,
-          error: `This brand has ${count} order${count === 1 ? '' : 's'} on record. Archive instead to preserve financial history.`,
-          hint: 'has_orders',
-          order_count: count ?? 0,
-        };
-      }
-    }
-
+    // Hard delete — FKs are SET NULL, order history preserved
     const { error } = await admin.from('brands').delete().eq('id', brandId);
     if (error) throw error;
 
@@ -455,38 +437,14 @@ export async function adminForceDeleteBrand(
   }
 }
 
-// ── Force delete product (archive if ordered) ────────────────────────
+// ── Force delete product (hard delete — FKs are SET NULL) ───────────
 export async function adminForceDeleteProduct(
   productId: string
-): Promise<{ ok: true; archived?: boolean } | { ok: false; error: string }> {
+): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
     const { userId, admin } = await assertAdmin();
 
-    const { count } = await admin
-      .from('order_items')
-      .select('id', { count: 'exact', head: true })
-      .eq('product_id', productId);
-
-    if ((count ?? 0) > 0) {
-      const { error } = await admin
-        .from('products')
-        .update({ status: 'archived', review_status: 'archived' })
-        .eq('id', productId);
-      if (error) throw error;
-
-      await admin.from('admin_audit_logs').insert({
-        admin_id: userId,
-        action: 'product_deleted',
-        target_table: 'products',
-        target_id: productId,
-        details: { mode: 'archived', order_count: count },
-      });
-
-      revalidatePath('/admin/catalog');
-      revalidatePath('/store');
-      return { ok: true, archived: true };
-    }
-
+    // Hard delete — FKs are SET NULL, order history preserved
     const { error } = await admin.from('products').delete().eq('id', productId);
     if (error) throw error;
 

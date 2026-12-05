@@ -134,11 +134,39 @@ export default function CreateProductV3Page() {
         </section>
 
         {/* Step 2: Apparel */}
-        <ApparelPicker apparels={apparels} selectedId={apparel?.id || null} onSelect={handleApparelSelect} />
-
+        {!apparel ? (
+          <ApparelPicker apparels={apparels} selectedId={null} onSelect={handleApparelSelect} />
+        ) : (
+          <section className="rounded-lg border bg-card p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img src={apparel.main_image_url} alt={apparel.name} className="h-12 w-12 rounded object-cover" />
+              <div>
+                <div className="text-xs text-muted-foreground uppercase">Apparel</div>
+                <div className="font-medium">{apparel.name}</div>
+              </div>
+            </div>
+            <Button type="button" variant="outline" size="sm" onClick={() => { setApparel(null); setStyle(null); }}>
+              Change
+            </Button>
+          </section>
+        )}
         {/* Step 3: Style */}
-        {apparel && (
-          <StylePicker styles={styles} selectedId={style?.id || null} onSelect={setStyle} apparelName={apparel.name} />
+        {apparel && !style && (
+          <StylePicker styles={styles} selectedId={null} onSelect={setStyle} apparelName={apparel.name} />
+        )}
+        {apparel && style && (
+          <section className="rounded-lg border bg-card p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img src={style.preview_image_url} alt={style.style_title} className="h-12 w-12 rounded object-cover" />
+              <div>
+                <div className="text-xs text-muted-foreground uppercase">Style</div>
+                <div className="font-medium">{style.style_title}</div>
+              </div>
+            </div>
+            <Button type="button" variant="outline" size="sm" onClick={() => setStyle(null)}>
+              Change
+            </Button>
+          </section>
         )}
 
         {/* Step 4: Artwork */}
