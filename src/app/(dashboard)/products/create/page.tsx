@@ -126,7 +126,7 @@ export default function CreateProductV3Page() {
         <section className="space-y-3 rounded-lg border bg-card p-6">
           <h2 className="font-semibold text-lg">1. Which brand is this for?</h2>
           <Select value={brandId} onValueChange={v => v && setBrandId(v)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder="Choose a Brand" /></SelectTrigger>
             <SelectContent>
               {brands.map(b => <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>)}
             </SelectContent>

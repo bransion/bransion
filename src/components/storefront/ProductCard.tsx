@@ -115,12 +115,18 @@ export function ProductCard({ product }: { product: any }) {
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         <div>
-          <Link
-            href={`/store/${brandSlug}`}
-            className="text-xs text-muted-foreground uppercase tracking-wider truncate mb-1 block hover:text-foreground hover:underline"
-          >
-            {brand?.name ?? 'Bransion'}
-          </Link>
+          {brand?.slug ? (
+            <Link
+              href={`/store/${brand.slug}`}
+              className="text-xs text-muted-foreground uppercase tracking-wider truncate mb-1 block hover:text-foreground hover:underline"
+            >
+              {brand.name}
+            </Link>
+          ) : (
+            <div className="text-xs text-muted-foreground uppercase tracking-wider truncate mb-1">
+              {brand?.name ?? '—'}
+            </div>
+          )}
           <Link
             href={detailHref}
             className="font-semibold text-lg leading-tight line-clamp-1 hover:underline"
