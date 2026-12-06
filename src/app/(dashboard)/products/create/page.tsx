@@ -48,7 +48,6 @@ export default function CreateProductV3Page() {
       ]);
 
       setBrands(brandsRes.data || []);
-      if (brandsRes.data && brandsRes.data.length > 0) setBrandId(brandsRes.data[0].id);
       setApparels(apparelsRes);
       setLoading(false);
     })();
@@ -63,7 +62,8 @@ export default function CreateProductV3Page() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!brandId || !apparel || !style || !artworkUrl || !markup || !title || !description) {
+    if (!brandId) return toast.error('Please choose a brand');
+    if (!apparel || !style || !artworkUrl || !markup || !title || !description) {
       return toast.error('Please fill out all steps');
     }
 
