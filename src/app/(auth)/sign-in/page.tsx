@@ -1,15 +1,16 @@
-import { Suspense } from "react";
-import { AuthForm } from "@/components/auth/auth-form";
+import { WelcomePage } from '@/components/auth/welcome-page';
 
 export const metadata = {
-  title: "Sign in — Bransion",
-  description: "Sign in with Google to shop or start earning as a creator.",
+  title: "Bransion — Start Your Fashion Brand for ₦5,000",
+  description:
+    "Nigeria's first zero-inventory print-on-demand platform. Design it. Name it. Price it. Bransion prints, packages, and delivers across Nigeria. You keep 70% of every sale.",
 };
 
-export default function SignInPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-background" />}>
-      <AuthForm mode="sign-in" />
-    </Suspense>
-  );
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
+  const { next, error } = await searchParams;
+  return <WelcomePage next={next ?? '/dashboard'} error={error} />;
 }
