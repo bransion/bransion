@@ -1,0 +1,18 @@
+# Bransion
+
+> Bransion is a Nigerian fashion-technology and zero-inventory print-on-demand platform that lets anyone launch a custom apparel brand from ₦5,000.
+
+## Key Facts
+- **Website:** https://bransion.com
+- **Founder:** Chukwumalume Emmanuel Chiemezie (Emezie)
+- **Location:** Lagos, Nigeria
+- **Pricing:** Basic ₦5,000 / Standard ₦20,000 / Premium ₦50,000 (one-time)
+- **Money Split:** 30% Bransion / 70% Creator on markup only
+- **Delivery:** Nationwide across Nigeria
+
+## Important Pages
+- [About](https://bransion.com/about)
+- [Store](https://bransion.com/store)
+- [Creators](https://bransion.com/creators)
+- [Privacy](https://bransion.com/privacy)
+- [Terms](https://bransion.com/terms)

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
  
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://bransion.com'
+  const baseUrl = 'https://www.bransion.com'
   
   // List all your public routes here
   const routes = ['', '/about', '/privacy', '/terms', '/store', '/creators'].map((route) => ({

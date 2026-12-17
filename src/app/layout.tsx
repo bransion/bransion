@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Bransion — Print-on-Demand Commerce",
   description:
     "Buy custom apparel from independent Nigerian creators. Or create your own brand.",
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
