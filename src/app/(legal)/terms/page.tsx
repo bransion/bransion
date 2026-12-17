@@ -15,7 +15,7 @@ export default function TermsPage() {
         Entity: Bransion (operating within the Birova / Bureauverse venture
         ecosystem, founded by Emmanuel Chimezie Chukwumalume)
         <br />
-        Website: <a href="https://bransion.com">https://bransion.com</a>
+        Website: <a href="https://www.bransion.com">https://www.bransion.com</a>
       </p>
 
       <h2>1. Welcome, Mutual Covenant, and Psychological Clarity</h2>
@@ -231,7 +231,7 @@ export default function TermsPage() {
       <ul>
         <li><strong>Customer &amp; Order Support:</strong> support@bransion.com</li>
         <li><strong>Legal &amp; Compliance:</strong> legal@bransion.com</li>
-        <li><strong>Website:</strong> https://bransion.com</li>
+        <li><strong>Website:</strong> https://www.bransion.com</li>
       </ul>
     </>
   );
