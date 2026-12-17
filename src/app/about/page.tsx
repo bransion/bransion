@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     'custom t-shirt printing Lagos',
     'recurring income Nigeria',
   ],
-  alternates: { canonical: 'https://bransion.com/about' },
+  alternates: { canonical: 'https://www.bransion.com/about' },
   openGraph: {
     title: "About Bransion — Nigeria's Fashion-Tech Powerhouse",
     description:
       "Zero-inventory print-on-demand platform. Launch a custom apparel brand from ₦5,000. Founded by Chukwumalume Emmanuel Chiemezie (Emezie), Lagos, Nigeria.",
-    url: 'https://bransion.com/about',
+    url: 'https://www.bransion.com/about',
     siteName: 'Bransion',
     type: 'website',
   },
@@ -36,15 +36,15 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': 'https://bransion.com/#organization',
+  '@id': 'https://www.bransion.com/#organization',
   name: 'Bransion',
   alternateName: ['Bransion Nigeria', 'Bransion Fashion Tech'],
-  url: 'https://bransion.com',
-  logo: 'https://bransion.com/bransion-logo.png',
+  url: 'https://www.bransion.com',
+  logo: 'https://www.bransion.com/bransion-logo.png',
   slogan: 'Bring your imagination to life.',
   description:
     'Bransion is a Nigerian fashion-technology and print-on-demand platform that lets anyone launch a custom apparel brand with zero inventory and as little as ₦5,000, with printing and fulfillment in Lagos and nationwide delivery across Nigeria.',
-  founder: { '@id': 'https://bransion.com/#founder' },
+  founder: { '@id': 'https://www.bransion.com/#founder' },
   areaServed: [
     { '@type': 'Country', name: 'Nigeria' },
     { '@type': 'AdministrativeArea', name: 'Lagos' },
@@ -62,17 +62,17 @@ const orgJsonLd = {
 const founderJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': 'https://bransion.com/#founder',
+  '@id': 'https://www.bransion.com/#founder',
   name: 'Chukwumalume Emmanuel Chiemezie',
   alternateName: 'Emezie',
   jobTitle: 'Founder & Chief Executive Officer',
-  worksFor: { '@id': 'https://bransion.com/#organization' },
+  worksFor: { '@id': 'https://www.bransion.com/#organization' },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'University of Nigeria, Nsukka (UNN)',
   },
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
-  url: 'https://bransion.com/about#founder',
+  url: 'https://www.bransion.com/about#founder',
 }
 
 const faqJsonLd = {

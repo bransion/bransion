@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         Entity: Bransion (a venture operating within the Birova / Bureauverse
         ecosystem, founded by Emmanuel Chimezie Chukwumalume)
         <br />
-        Website: <a href="https://bransion.com">https://bransion.com</a>
+        Website: <a href="https://www.bransion.com">https://www.bransion.com</a>
       </p>
 
       <h2>1. Introduction, Philosophy, and Psychological Commitment to Trust</h2>
@@ -285,7 +285,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Data Protection &amp; Privacy Desk:</strong> privacy@bransion.com</li>
         <li><strong>General Customer Support:</strong> support@bransion.com</li>
-        <li><strong>Official Website:</strong> https://bransion.com</li>
+        <li><strong>Official Website:</strong> https://www.bransion.com</li>
       </ul>
     </>
   );
